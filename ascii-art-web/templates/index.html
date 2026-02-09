@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Web</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: #e0e0e0; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        form { background: #2d2d2d; padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 600px; }
+        textarea { width: 100%; background: #3d3d3d; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 10px; box-sizing: border-box; resize: vertical; }
+        select, button { margin-top: 15px; padding: 10px 20px; border-radius: 4px; border: none; cursor: pointer; }
+        select { background: #3d3d3d; color: #fff; }
+        button { background: #4CAF50; color: white; font-weight: bold; }
+        button:hover { background: #45a049; }
+        pre { background: #000; color: #00ff00; padding: 20px; border-radius: 5px; overflow-x: auto; width: 100%; max-width: 90vw; font-family: 'Courier New', monospace; white-space: pre; }
+        .error { color: #ff5555; background: #3d1a1a; padding: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>ASCII Art Web</h1>
+    <form action="/ascii-art" method="POST">
+        <textarea name="text" rows="5" placeholder="Введите ваш текст здесь..." required></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <select name="banner">
+                <option value="standart">standart</option>
+                <option value="shadow">Shadow</option>
+                <option value="thinkertoy">Thinkertoy</option>
+            </select>
+            <button type="submit">Сгенерировать</button>
+        </div>
+    </form>
+
+{{if .Result}}
+    <h2 style="margin-top: 40px;">Результат:</h2>
+    <pre>{{.Result}}</pre> {{end}}
+</body>
+</html>
